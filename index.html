@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MilestoneVault | ตู้นิรภัยเงินทุนตามระยะงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="#/"><b aria-hidden="true">MV</b><span>MilestoneVault<small>InnovateFund</small></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#/" data-nav="">สำรวจโครงการ</a>
+    <a href="#/new" data-nav="new">เปิดโครงการใหม่</a>
+    <a href="#/portfolio" data-nav="portfolio">งานของฉัน</a>
+    <a href="#/ledger" data-nav="ledger">สมุดบัญชีกลาง</a>
+  </nav>
+  <div class="account">
+    <button type="button" id="wallet">เชื่อมต่อ MetaMask</button>
+    <small>เครือข่าย Sepolia Testnet</small>
+    <a id="explorer" target="_blank" rel="noopener" hidden>ดู Smart Contract ↗</a>
+  </div>
+</aside>
+<div class="page">
+  <div id="notice" role="status" hidden></div>
+  <main id="view" tabindex="-1"></main>
+  <footer><strong>ผู้จัดทำ</strong><ul id="members"></ul></footer>
+</div>
+</body>
+</html>
