@@ -475,6 +475,10 @@ setInterval(() => {
     if (next === "หมดเวลา" && node.textContent !== next) expired = true;
     node.textContent = next;
   }
-  if (expired) setTimeout(render, 3000);
+  // บล็อกใหม่อาจมาช้ากว่านาฬิกาของหน้าเว็บ จึงอ่านซ้ำหลายครั้ง และไม่รีเฟรชทับช่องที่กำลังกรอก
+  if (expired) for (const delay of [3000, 20000, 45000]) setTimeout(() => {
+    const typing = document.activeElement?.matches("#view input, #view textarea") && document.activeElement.value;
+    if (!typing && location.hash !== "#/new") void render();
+  }, delay);
 }, 1000);
 void render();
